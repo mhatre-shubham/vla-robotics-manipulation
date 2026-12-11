@@ -4,7 +4,9 @@ This project uses **SmolVLA** to control a simulated **Franka Panda** robot for 
 
 ## Demo
 
-![SmolVLA guiding a Franka Panda through a pick-and-place task](demo.gif)
+<p align="center">
+  <img src="assets/VLA_Robotics.gif" width="1300" alt="VLA Robotics"/>
+</p>
 
 ## Project Details
 
