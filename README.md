@@ -1,4 +1,4 @@
-# Vision-Language-Action for Robotic Manipulation
+# Vision-Language-Action Models for Robotic Manipulation
 
 This project uses **SmolVLA** to control a simulated **Franka Panda** robot for language-guided grasping and pick-and-place. The policy takes a natural-language instruction and robot observations as input and predicts actions that are executed through the robot controller in simulation.
 
