@@ -6,6 +6,8 @@ build/
 dist/
 
 .venv/
-datasets/
+datasets/panda_lift_tray/images/
+datasets/panda_lift_tray/videos/
+datasets/panda_lift_tray/data/
 outputs/
 videos/
