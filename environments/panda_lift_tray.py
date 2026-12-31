@@ -1,6 +1,4 @@
-
 import numpy as np
-
 from robosuite.environments.manipulation.lift import Lift
 from robosuite.utils.mjcf_utils import new_geom
 

@@ -61,6 +61,7 @@ Create and activate a Python virtual environment, then install the required depe
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+pip install -e .
 ```
 
 ### 3. Verify the Simulation
