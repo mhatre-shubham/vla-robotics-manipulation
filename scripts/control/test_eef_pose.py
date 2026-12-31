@@ -1,4 +1,3 @@
-
 import numpy as np
 import robosuite as suite
 from robosuite.controllers import load_composite_controller_config
@@ -23,7 +22,6 @@ env = suite.make(
 )
 
 def print_ee_pose(robot):
-
     position = robot.sim.data.site_xpos[
         robot.eef_site_id["right"]
     ]
@@ -41,7 +39,6 @@ def print_ee_pose(robot):
     print(quaternion)
 
 try:
-
     obs = env.reset()
     robot = env.robots[0]
     controller = robot.part_controllers["right"]

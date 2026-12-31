@@ -1,23 +1,17 @@
-
 import time
 import numpy as np
 import robosuite as suite
 from robosuite.controllers import load_controller_config
-
 
 # Configuration
 CONTROL_FREQ = 20
 STEPS_PER_TEST = 60
 
 # Robosuite OSC controller
-controller_config = load_controller_config(
-    default_controller="OSC_POSE"
-)
-
+controller_config = load_controller_config(default_controller="OSC_POSE")
 
 # Helper functions
 def print_gripper_state(obs, command):
-
     print(f"\nGripper command: {command}")
 
     if "robot0_gripper_qpos" in obs:
@@ -33,7 +27,6 @@ def print_gripper_state(obs, command):
         )
 
 def execute_gripper_command(env, obs, command, label):
-
     print("\n" + "=" * 55)
     print(label)
     print("Command:", command)
@@ -84,7 +77,6 @@ def main():
     )
 
     try:
-
         # Print action dimensions
         action_low, action_high = env.action_spec
 
@@ -130,7 +122,6 @@ def main():
         print("=" * 55)
 
     finally:
-
         env.close()
         print("\nEnvironment closed.")
 

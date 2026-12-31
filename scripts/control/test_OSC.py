@@ -1,4 +1,3 @@
-
 import robosuite as suite
 
 # Load OSC_POSE controller configuration

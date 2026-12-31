@@ -1,7 +1,6 @@
 import sys
 import time
 from pathlib import Path
-
 import numpy as np
 import cv2
 import torch
@@ -10,14 +9,12 @@ import robosuite as suite
 from robosuite.controllers import load_controller_config
 from robosuite.utils import transform_utils as T
 from robosuite.utils.placement_samplers import UniformRandomSampler
-
 from lerobot.policies.smolvla.modeling_smolvla import SmolVLAPolicy
 from lerobot.processor import PolicyProcessorPipeline
+from environments.panda_lift_tray import PandaLiftTray
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
-
-from environments.panda_lift_tray import PandaLiftTray
 
 RUN_DIR = PROJECT_ROOT / "outputs" / "smolvla_panda_tray_50"
 CHECKPOINT = "010000"
@@ -45,16 +42,13 @@ TRAY_Y_RANGE = (-0.25, 0.20)
 MIN_CUBE_TRAY_DIST = 0.20
 
 # Training dataset action convention: -1 = OPEN gripper, +1 = CLOSE gripper
-
 # Video recording
 SAVE_VIDEO = True
 
 VIDEO_DIR = PROJECT_ROOT / "videos"
 VIDEO_DIR.mkdir(parents=True, exist_ok=True)
-
 VIDEO_FPS = CONTROL_FREQ
 VIDEO_PATH = VIDEO_DIR / f"smolvla_{CHECKPOINT}_panda_tray.mp4"
-
 video_writer = None
 
 def start_video_recording(env):
@@ -107,14 +101,12 @@ def process_image(image):
     image = torch.from_numpy(image.copy()).permute(2, 0, 1)
     return image.float() / 255.0
 
-
 def show_camera_views(obs):
     agentview = cv2.rotate(["agentview_image"], cv2.ROTATE_180)
     wrist_view = cv2.rotate(obs["robot0_eye_in_hand_image"], cv2.ROTATE_180)
     both = np.hstack([cv2.resize(agentview, (384, 384)), cv2.resize(wrist_view, (384, 384))])
     cv2.imshow("Policy view | left: agentview, right: wrist", cv2.cvtColor(both, cv2.COLOR_RGB2BGR))
     return cv2.waitKey(1) & 0xFF == ord("q")
-
 
 # Robot State Extraction
 def get_robot_state(obs):
@@ -125,7 +117,6 @@ def get_robot_state(obs):
     state = np.concatenate([eef_position, eef_axis_angle, gripper_position])
     return state.astype(np.float32)                    # 3 + 3 + 2 = 8
 
-
 # Prepare observation for SmolVLA
 def prepare_observation(obs):
     return {
@@ -135,7 +126,6 @@ def prepare_observation(obs):
         "observation.state": torch.from_numpy(get_robot_state(obs)).unsqueeze(0),
         "task": [TASK],
     }
-
 
 def move_to_device(data):
     if isinstance(data, torch.Tensor):
@@ -160,7 +150,6 @@ def locate_processor(filename):
     matches.sort(key=lambda p: (len(p.relative_to(RUN_DIR).parts), str(p)))
     return matches[0]
 
-
 def load_processors():
     print("\nLoading fine-tuned processors...")
     pre_file = locate_processor("policy_preprocessor.json")
@@ -172,7 +161,6 @@ def load_processors():
     postprocessor = PolicyProcessorPipeline.from_pretrained(
         str(post_file.parent), config_filename=post_file.name)
     return preprocessor, postprocessor
-
 
 def load_model():
     print("\nLoading fine-tuned SmolVLA...")
@@ -224,7 +212,6 @@ def predict_action(policy, preprocessor, postprocessor, observation, step):
     if not np.all(np.isfinite(action)):
         raise ValueError(f"Invalid action predicted: {action}")
     return action
-
 
 def action_to_osc(action):
     action = np.asarray(action, dtype=np.float32).flatten()
@@ -352,15 +339,9 @@ def main():
                 np.round(obs["cube_pos"], 3)
             )
 
-            print(
-                "Tray position:",
-                np.round(tray_xy, 3)
-            )
+            print("Tray position:", np.round(tray_xy, 3))
 
-            print(
-                "Cube quaternion:",
-                np.round(obs["cube_quat"], 3)
-            )
+            print("Cube quaternion:", np.round(obs["cube_quat"], 3))
 
             # Inference loop
             hold = 0
@@ -391,11 +372,7 @@ def main():
 
                 # Execute action
                 if EXECUTE_ACTIONS:
-
-                    obs, reward, done, info = env.step(
-                        robot_action
-                    )
-
+                    obs, reward, done, info = env.step(robot_action)
                     env.render()
 
                     if SAVE_VIDEO:
@@ -448,14 +425,9 @@ def main():
         # Final results
         print("\n" + "=" * 65)
 
-        print(
-            f"RESULT: {successes}/{NUM_EPISODES} successes"
-        )
-
+        print(f"RESULT: {successes}/{NUM_EPISODES} successes")
         print("Checkpoint:", CHECKPOINT)
-
         print("Action steps:", N_ACTION_STEPS)
-
         print("=" * 65)
 
     finally:

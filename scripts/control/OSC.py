@@ -1,4 +1,3 @@
-
 import numpy as np
 import robosuite as suite
 from robosuite.controllers import load_composite_controller_config
@@ -22,9 +21,7 @@ env = suite.make(
     ignore_done=True,
 )
 
-
 def test_gripper(value, steps=50):
-
     action = np.zeros(env.action_dim)
 
     # Keep arm pose unchanged
